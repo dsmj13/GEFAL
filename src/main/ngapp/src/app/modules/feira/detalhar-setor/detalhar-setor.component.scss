@@ -1,0 +1,18 @@
+table {
+    width: 100%;
+    height: 100%;
+}
+
+#conteudo-header-listagem {
+    grid-row: 1;
+    margin-bottom: 16px;
+    display: grid;
+    align-content: center;
+    justify-content: space-between;
+    grid-auto-flow: column;
+    padding: 0 32px;
+}
+
+#conteudo-listagem {
+    grid-row: 2/10;
+}

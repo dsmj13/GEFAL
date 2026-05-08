@@ -1,0 +1,40 @@
+.container {
+  gap: 16px;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 65% 35%;
+}
+
+form {
+  width: 100%;
+  display: flex;
+  gap: 0 5%;
+  flex-flow: wrap;
+}
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 16px 128px !important;
+}
+
+  .mat-flat-button {
+    align-self: flex-end;
+    color: #ffffffde;
+  }
+
+  .container #conteudo-documento-id {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .upload-zone {
+    height: 128px;
+    display: flex;
+    align-items: center;
+    background-color: #f1f1f1;
+    border: 2px #69a7af dashed;
+    padding: 32px;
+    border-radius: 6px;
+  }

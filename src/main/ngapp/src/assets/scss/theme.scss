@@ -1,0 +1,27 @@
+@use '@angular/material' as mat;
+@import './palette.scss';
+@import '~@angular/material/theming';
+@include mat.core();
+
+
+$primary-color: #35974f;
+$accent-color: #224c99;
+
+@font-face {
+  font-family: "libre-bodoni";
+  src: url("./../fonts/LibreBodoni-Italic-VariableFont_wght.ttf")
+  format("truetype");
+}
+
+$primary-custom-palette: createPalette($primary-color);
+$accent-custom-palette: createPalette($accent-color);
+
+$warn: mat-palette(mat.$red-palette);
+$primary: mat-palette($primary-custom-palette);
+$accent: mat-palette($accent-custom-palette);
+$custom-typography: mat-typography-config('libre-bodoni');
+
+$theme: mat-light-theme($primary, $accent, $warn);
+
+@include angular-material-theme($theme);
+@include angular-material-typography($custom-typography);

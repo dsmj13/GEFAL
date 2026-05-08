@@ -1,0 +1,40 @@
+<div class="container">
+    <div class="conteudo" id="conteudo-pessoa-id">
+        <h3>Dados do feirante</h3>
+        <form [formGroup]="dadosPessoaisForm">
+            <mat-form-field class="w-100" appearance="outline" hideRequiredMarker="true">
+                <mat-label>Nome completo</mat-label>
+                <input matInput type="text" formControlName="nome" name="nome">
+            </mat-form-field>
+            <mat-form-field class="w-60" appearance="outline" hideRequiredMarker="true">
+                <mat-label>CPF ou CNPJ</mat-label>
+                <input matInput type="text" formControlName="cpfCnpj" name="cpfCnpj" [readonly]="!!isEdit"
+                    mask="000.000.000-00||00.000.000/0000-00" [dropSpecialCharacters]="true">
+            </mat-form-field>
+            <mat-form-field class="w-35" appearance="outline" hideRequiredMarker="true">
+                <mat-label>Data de nascimento</mat-label>
+                <input matInput [matDatepicker]="picker" formControlName="dtNascimento" name="dtNascimento" readonly>
+                <mat-hint>MM/DD/YYYY</mat-hint>
+                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+            <mat-form-field class="w-100" appearance="outline" hideRequiredMarker="true">
+                <mat-label>Número para contato</mat-label>
+                <input matInput type="text" formControlName="telefone" name="telefone" mask="(00) 00000-0000"
+                    [dropSpecialCharacters]="true">
+            </mat-form-field>
+            <mat-form-field *ngIf="!isEdit" class="w-100" appearance="outline" hideRequiredMarker="true">
+                <mat-label>email</mat-label>
+                <input matInput type="email" formControlName="email" name="email" [readonly]="!!isEdit">
+            </mat-form-field>
+        </form>
+
+        <div class="action-buttons">
+            <button mat-stroked-button color="accent"
+                (click)="cancelar()">Cancelar</button>
+            <button [disabled]="dadosPessoaisForm.invalid" mat-flat-button color="primary"
+                (click)="acaoButton()">{{isEdit ?
+                'Editar dados da pessoa': 'Salvar dados da pessoa'}}</button>
+        </div>
+    </div>
+</div>

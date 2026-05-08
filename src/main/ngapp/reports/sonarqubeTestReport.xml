@@ -1,0 +1,18 @@
+<?xml version='1.0'?>
+<testExecutions version='1'>
+    <file path='src/app/shared/services/tratamento-erro/tratamento-erro.service.spec.ts'>
+        <testCase name='TratamentoErroService should be created' duration='20'/>
+        <testCase name='TratamentoErroService Deve rodar exibirErro com mensagem do Backend como objeto' duration='15'/>
+        <testCase name='TratamentoErroService Deve rodar exibirErro sem mensagem do Backend' duration='16'/>
+        <testCase name='TratamentoErroService Deve rodar exibirErro com mensagem do Backend como string' duration='12'/>
+        <testCase name='TratamentoErroService Deve rodar exibirErro com erro no JSON.parse' duration='16'/>
+        <testCase name='TratamentoErroService Deve rodar exibirErro com mensagem do Backend como string mas sem mensagem' duration='17'/>
+        <testCase name='TratamentoErroService Deve rodar exibirErro sem mensagem do Backend com mensagem customizada' duration='14'/>
+        <testCase name='TratamentoErroService Deve rodar exibirErro sem mensagem do Backend e sem mensagem customizada' duration='14'/>
+    </file>
+    <file path='src/app/widgets/card-negocio-canal/card-negocio-canal.component.spec.ts'>
+        <testCase name='CardNegocioCanalComponent should create' duration='0'>
+            <skipped message='TestCase skipped'/>
+        </testCase>
+    </file>
+</testExecutions>

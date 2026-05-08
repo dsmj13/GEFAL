@@ -1,0 +1,18 @@
+<header>
+  <div class="content-header">
+    <app-icon  icone="icon_gefal_logo" tipo="svg" size="32px">menu</app-icon>
+    <div style="width: 40%;
+    text-align: right;
+    display: inline-flex;
+    justify-content: space-between;">
+      <div>Sobre</div>
+      <div>Informativo</div>
+      <div>Avaliações</div>
+      <app-icon [ngStyle]="{'cursor':'pointer'}" [matMenuTriggerFor]="menu" icone="menu" tipo="mat" style="font-size: 26px;">menu</app-icon>
+    </div>
+  </div>
+</header>
+<mat-menu #menu="matMenu">
+  <ng-content select="[menu-content]">
+  </ng-content>
+</mat-menu>

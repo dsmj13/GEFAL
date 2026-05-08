@@ -1,0 +1,60 @@
+.container-login {
+  height: 100vh;
+  width: 100vw;
+  background-color: #1e1f20;
+  display: flex;
+  justify-content: center;
+  .content-login {
+    height: 456px;
+    width: 624px;
+    padding: 16px;
+    display: flex;
+    background-color: #b8b8b8;
+    border-radius: 8px;
+    align-self: center;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+}
+form {
+width: 65%;
+align-items: center;
+button{
+  color: #c7c7c7;
+  width: 100%;
+}
+}
+mat-form-field{
+  width: 100%;
+  margin-top: 16px;
+}
+
+a {
+  color: #777777;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+app-icon {
+  color : #777777;
+  margin-right: 4px;
+}
+
+#login-google div div {
+
+    div {
+        div{
+            background: unset !important;
+
+        }
+    }
+
+    div {
+        border: none;
+    }
+}
+
+mat-icon {
+  color : #777777;
+}

@@ -1,0 +1,30 @@
+<div class="container">
+    <div class="conteudo" id="conteudo-cadastro-lote">
+        <h3>Cadastro de lote</h3>
+        <form [formGroup]="loteForm">
+            <mat-form-field class="w-100" appearance="outline" hideRequiredMarker="true">
+                <mat-label>Nº do lote</mat-label>
+                <input matInput type="text" formControlName="numeroLote" name="nome">
+            </mat-form-field>
+            <mat-form-field class="w-100" appearance="outline" hideRequiredMarker="true">
+                <mat-label>Largura</mat-label>
+                <input matInput type="text" formControlName="largura" name="nome">
+            </mat-form-field>
+            <mat-form-field class="w-100" appearance="outline" hideRequiredMarker="true">
+                <mat-label>Comprimento</mat-label>
+                <input matInput type="text" formControlName="comprimento" name="nome">
+            </mat-form-field>
+            <section class="example-section">
+                <h4>Selecione os recursos</h4>
+                <p><mat-checkbox formControlName="temPontoEnergia">Tem ponto de energia?</mat-checkbox></p>
+                <p><mat-checkbox formControlName="temPontoAgua">tem ponto de agua?</mat-checkbox></p>
+            </section>
+        </form>
+        <div class="action-buttons">
+            <button mat-stroked-button color="accent" (click)="cancelar()">Cancelar</button>
+            <button [disabled]="loteForm.invalid" mat-flat-button color="primary" (click)="acaoButton()">Salvar
+                feira</button>
+        </div>
+    </div>
+
+</div>

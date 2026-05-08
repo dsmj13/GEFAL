@@ -1,0 +1,74 @@
+@import "../../../../assets/scss/functions.scss";
+
+.container {
+    gap: 16px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 60% 40%;
+    @include responsive($gt-xs) {
+        padding: 32px;
+    }
+
+    @include responsive($lt-sm) {
+        padding: 16px;
+    }
+}
+
+.conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    @include responsive($gt-xs) {
+        padding: 16px 128px !important;
+    }
+
+    @include responsive($lt-sm) {
+        padding: 16px 64px !important;
+    }
+}
+
+
+  form {
+    width: 100%;
+    display: flex;
+    gap: 0 5%;
+    flex-flow: wrap;
+  }
+
+  .mat-flat-button {
+    align-self: flex-end;
+    color: #ffffffde;
+  }
+
+
+
+.container #conteudo-feira-id {
+  grid-column: 1;
+  grid-row: 1/3;
+}
+
+
+h3 {
+  padding: unset;
+  margin: unset;
+}
+mat-form-field {
+  margin-bottom: 6px;
+}
+
+mat-radio-group {
+  display: flex;
+  flex-direction: column;
+
+  mat-label{
+    font-size:15px
+  }
+
+  mat-radio-button {
+     font-size: 14px;
+    margin: 2px 0
+   }
+}
+
+
+

@@ -1,0 +1,45 @@
+<!-- <div class="container">
+  <div class="conteudo" id="conteudo-processo-id">
+    <h3>Cadastrar processo</h3>
+    <form action="" [formGroup]="processoForm">
+      <mat-form-field class="w-100" appearance="outline" hideRequiredMarker="true">
+        <mat-label>Titulo do processo</mat-label>
+        <input matInput type="text" formControlName="titulo" name="titulo">
+      </mat-form-field>
+      <mat-form-field class="w-60" appearance="outline" hideRequiredMarker="true">
+        <mat-label>Número do processo</mat-label>
+        <input matInput type="text" formControlName="numeroProcesso" name="numeroProcesso">
+      </mat-form-field>
+      <mat-form-field class="w-35" appearance="outline" hideRequiredMarker="true">
+        <mat-label>Data de abertura</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="dataAbertura" name="dataAbertura" readonly>
+        <mat-hint>MM/DD/YYYY</mat-hint>
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+      <mat-form-field appearance="outline" hideRequiredMarker="true">
+        <mat-label>Honorários do contrato</mat-label>
+        <input matInput type="text" formControlName="honorarios" name="honorarios">
+      </mat-form-field>
+
+      <mat-form-field class="w-100" appearance="outline">
+        <mat-label>Buscar usuário por e-mail</mat-label>
+        <input type="text" matInput formControlName="idUsuario" [matAutocomplete]="auto" />
+        <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayWith"
+          (optionSelected)="selecionarUsuario($event.option.value)">
+          <mat-option *ngFor="let usuario of usuariosFiltrados$ | async" [value]="usuario">
+            {{ usuario.id }} -({{ usuario.username }})
+          </mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+
+    </form>
+    <button [disabled]="processoForm.invalid" mat-flat-button color="primary">Salvar processo</button>
+  </div>
+
+  <div class="conteudo" id="conteudo-documento-id">
+    <div class="upload-zone" appDragDrop (onFileDropped)="handleFileDrop($event)">
+      <p>Clique ou arraste os documentos que desejar vincular</p>
+    </div>
+  </div>
+</div> -->

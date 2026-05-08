@@ -1,0 +1,61 @@
+<div class="container">
+    <div class="conteudo">
+        <div class="mat-elevation-z2">
+            <table mat-table [dataSource]="dataSource" matSort class="mat-table" matSort>
+
+                <ng-container matColumnDef="id">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+                    <td mat-cell *matCellDef="let pessoa">{{ pessoa.id }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="nome">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Nome</th>
+                    <td mat-cell *matCellDef="let pessoa">{{ pessoa.nome }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="dataNascimento">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Data de Criação</th>
+                    <td mat-cell *matCellDef="let pessoa">{{ pessoa.dataNascimento | date:'dd/MM/yyyy' }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="cpfCnpj">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>CPF ou CNPJ</th>
+                    <td mat-cell *matCellDef="let pessoa">{{ pessoa.cpfCnpj }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="telefone">
+                    <th mat-header-cell *matHeaderCellDef>Telefone</th>
+                    <td mat-cell *matCellDef="let pessoa">{{ pessoa.telefone }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="lote">
+                    <th mat-header-cell *matHeaderCellDef>Lote</th>
+                    <td mat-cell *matCellDef="let pessoa">{{ pessoa.alocacao?.lote?.numeroLote || 'Não alocado' }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="acoes">
+                    <th mat-header-cell *matHeaderCellDef>Ações</th>
+                    <td mat-cell *matCellDef="let pessoa">
+                        <!-- <button mat-icon-button color="primary" (click)="detalhar(pessoa)">
+          <app-icon icone="visibility">visibility</app-icon>
+        </button> -->
+                        <button mat-icon-button color="accent" (click)="editar(pessoa)">
+                            <app-icon icone="edit"></app-icon>
+                        </button>
+                        <button mat-icon-button color="accent" (click)="deletar(pessoa)">
+                            <app-icon icone="delete"></app-icon>
+                        </button>
+                        <button mat-icon-button color="accent" (click)="alocar(pessoa)">
+                            <app-icon icone="attach_file"></app-icon>
+                        </button>
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+                <tr mat-row *matRowDef="let row; columns: colunas;"></tr>
+            </table>
+
+            <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+        </div>
+    </div>
+</div>

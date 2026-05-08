@@ -1,0 +1,98 @@
+.container-base {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+.is-mobile .toolbar {
+    position: fixed;
+    z-index: 2;
+}
+
+h1.app-name {
+    margin-left: 8px;
+}
+
+.sidenav-container {
+    flex: 1;
+}
+
+.is-mobile .sidenav-container {
+    flex: 1 0 auto;
+}
+.content-header {
+    color: #9b9b9b;
+    background-color: #777777;
+    width: 100vw;
+    padding: 0 16px;
+    height: 64px;
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+mat-sidenav {
+    box-shadow: 0 0 0 0 !important;
+    border: none;
+}
+
+.tree-invisible {
+    display: none;
+    transition: display 0.6s ease-in-out 0.6s;
+}
+
+.tree ul,
+.tree li {
+    margin-top: 0;
+    margin-bottom: 0;
+    list-style-type: none;
+}
+.tree-node {
+    position: relative;
+    width: 186px;
+    display: block;
+    font-size: 14px;
+    transition: all 0.2s ease-in-out 0.2s;
+
+    .slider {
+        position: absolute;
+        display: block;
+        left: 6px;
+        margin: 0 auto;
+        width: 2px;
+        background-color: #000;
+        height: 0%;
+        transition: height 0.2s ease-in-out 0.2s;
+    }
+}
+.tree-node:hover {
+    background-color: #c4c4c425;
+    border: none;
+    border-radius: 2px;
+
+    .slider {
+        height: 100%;
+    }
+}
+
+.tree-node .tree-node-child {
+    display: block;
+    padding-left: 54px;
+    height: 24px;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+
+}
+
+.tree-node-child {
+    font-size: 12px;
+}
+

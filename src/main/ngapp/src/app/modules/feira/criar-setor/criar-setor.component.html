@@ -1,0 +1,20 @@
+<div class="container">
+    <div class="conteudo" id="conteudo-setor-id">
+        <h3>Cadastro de setor</h3>
+        <form [formGroup]="setorForm">
+            <mat-form-field class="w-100" appearance="outline" hideRequiredMarker="true">
+                <mat-label>Nome do setor</mat-label>
+                <input matInput type="text" formControlName="nome" name="nome">
+            </mat-form-field>
+            <mat-form-field class="w-100" appearance="outline" hideRequiredMarker="true">
+                <mat-label>Cor do Setor</mat-label>
+                <input matInput type="text" formControlName="corIdentificacao" name="corIdentificacao">
+            </mat-form-field>
+        </form>
+        <div class="action-buttons">
+            <button mat-stroked-button color="accent" (click)="cancelar()">Cancelar</button>
+            <button [disabled]="setorForm.invalid" mat-flat-button color="primary" (click)="acaoButton()">Salvar
+                setor</button>
+            <div class="action-buttons"></div>
+        </div>
+    </div>

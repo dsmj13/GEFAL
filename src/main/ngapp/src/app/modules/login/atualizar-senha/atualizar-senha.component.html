@@ -1,0 +1,17 @@
+<div class="container-login">
+    <div class="content-login">
+        <app-icon icone="icon_gefal_logo" tipo="svg" size="64px"></app-icon>
+        <form [formGroup]="loginForm" (ngSubmit)="atualizar()">
+            <mat-form-field appearance="outline" hideRequiredMarker="true">
+                <mat-label>Senha</mat-label>
+                <input matInput [type]="ocultar ? 'text': 'password'" formControlName="password" name="password">
+                <button mat-icon-button color="accent"  matSuffix [attr.aria-label]="'Ocultar senha'" [attr.aria-pressed]="ocultar"
+                    (click)="mostrarSenha()">
+                    <mat-icon >{{ocultar ? 'visibility' : 'visibility_off'}}</mat-icon>
+                </button>
+            </mat-form-field>
+            <button type="button"  class="w-100" type="submit" mat-flat-button color="primary" primary id="id-login">Atualizar
+                senha</button>
+        </form>
+    </div>
+</div>

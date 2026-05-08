@@ -1,0 +1,62 @@
+<div class="container">
+
+    <div class="conteudo mat-elevation-z2" id="conteudo-header-listagem">
+        <h3>Listagem de setores: {{setor?.nome}}</h3>
+        <button style="height: 48px;" mat-flat-button color="accent" (click)="criarLote()">Criar novo lote</button>
+    </div>
+
+    <div class="conteudo" id="conteudo-listagem">
+        <div class="mat-elevation-z2">
+            <div *ngIf="setor?.lotes">
+                <table mat-table [dataSource]="dataSource" class="mat-table" matSort>
+
+                    <ng-container matColumnDef="id">
+                        <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+                        <td mat-cell *matCellDef="let lote">{{ lote.id }}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="numeroLote">
+                        <th mat-header-cell *matHeaderCellDef>Nº do Lote</th>
+                        <td mat-cell *matCellDef="let lote">{{ lote.numeroLote }}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="largura">
+                        <th mat-header-cell *matHeaderCellDef>Largura</th>
+                        <td mat-cell *matCellDef="let lote">{{ lote.largura +'m' }}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="comprimento">
+                        <th mat-header-cell *matHeaderCellDef>Comprimento</th>
+                        <td mat-cell *matCellDef="let lote">{{ lote.comprimento+'m' }}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="temPontoEnergia">
+                        <th mat-header-cell *matHeaderCellDef>Ponto de energia</th>
+                        <td mat-cell *matCellDef="let lote">{{ lote.temPontoEnergia }}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="temPontoAgua">
+                        <th mat-header-cell *matHeaderCellDef>Ponto de água</th>
+                        <td mat-cell *matCellDef="let lote">{{ lote.temPontoAgua }}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="acoes">
+                        <th mat-header-cell *matHeaderCellDef>Ações</th>
+                        <td mat-cell *matCellDef="let lote">
+                            <button mat-icon-button color="accent" (click)="editar(lote)">
+                                <app-icon icone="edit"></app-icon>
+                            </button>
+                            <button mat-icon-button color="accent" (click)="deletar(lote)">
+                                <app-icon icone="delete"></app-icon>
+                            </button>
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+                    <tr mat-row *matRowDef="let row; columns: colunas;"></tr>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>

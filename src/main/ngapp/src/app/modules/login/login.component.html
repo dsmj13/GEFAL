@@ -1,0 +1,29 @@
+<div class="container-login">
+    <div class="content-login">
+        <app-icon icone="icon_gefal_logo" tipo="svg" size="64px"></app-icon>
+        <form [formGroup]="loginForm" (ngSubmit)="logar()">
+            <mat-form-field appearance="outline" hideRequiredMarker="true">
+                <mat-label>Usuário</mat-label>
+                <input matInput type="text" formControlName="email" name="email">
+            </mat-form-field>
+            <mat-divider></mat-divider>
+            <mat-form-field appearance="outline" hideRequiredMarker="true">
+                <mat-label>Senha</mat-label>
+            <input matInput [type]="ocultar ? 'text': 'password'" formControlName="password" name="password">
+                <button mat-icon-button color="accent" matSuffix [attr.aria-label]="'Ocultar senha'"
+                    [attr.aria-pressed]="ocultar" (click)="mostrarSenha()">
+                    <mat-icon>{{ocultar ? 'visibility' : 'visibility_off'}}</mat-icon>
+                </button>
+            </mat-form-field>
+            <button type="button" type="submit" mat-flat-button color="primary" primary id="id-login">Login</button>
+        </form>
+
+        <button style="padding-top: 6px;" mat-icon-button id="login-google" (click)="logarComGoogle()">
+            <app-icon icone="icon_no_color_google" tipo="svg" size="18px"></app-icon>
+            <span></span>
+        </button>
+        <div>
+            <a routerLink="/login/cadastrar-organizador">Cadastrar</a>
+        </div>
+    </div>
+</div>

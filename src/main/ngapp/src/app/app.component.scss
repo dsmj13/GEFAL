@@ -1,0 +1,28 @@
+
+
+.container-banner {
+  height: calc(100% - 128px);
+  width: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 34, 47, 0.8967962185) 30%,
+    #202228 67%,
+    #030304eb 85%
+  );
+  color: white;
+  color: white;
+  display: grid;
+  gap: 6px;
+  grid-template-columns: auto auto auto auto auto auto;
+  grid-template-rows: 4fr 2fr 4fr 4fr 4fr 4fr;
+}
+
+.success-snackbar {
+  --mdc-snackbar-container-color: #4caf50;
+  --mdc-snackbar-label-text-color: #ffffff;
+}
+
+.error-snackbar {
+  --mdc-snackbar-container-color: #f44336;
+  --mdc-snackbar-label-text-color: #ffffff;
+}

@@ -1,0 +1,120 @@
+.container-cadastro {
+    min-height: 100vh;
+    width: 100vw;
+    background-color: #1e1f20;
+    display: flex;
+    justify-content: center;
+    .content-cadastro {
+        height: 100%;
+        width: 624px;
+        padding: 32px 0;
+        display: flex;
+        background-color: #b8b8b8;
+        border-radius: 8px;
+        align-self: center;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+}
+form {
+    width: 65%;
+    align-items: center;
+    button {
+        height: 48px;
+        color: #c7c7c7;
+        width: 100%;
+    }
+}
+mat-form-field {
+    width: 100%;
+    margin-top: 16px;
+}
+
+a {
+    color: #777777;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+app-icon {
+    color: #777777;
+    margin-right: 4px;
+}
+
+.container {
+    gap: 16px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 60% 40%;
+}
+
+.conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 16px 128px !important;
+
+    form {
+        width: 100%;
+        display: flex;
+        gap: 0 5%;
+        flex-flow: wrap;
+    }
+
+    .mat-flat-button {
+        align-self: flex-end;
+        color: #ffffffde;
+    }
+}
+.container #conteudo-usuario-id {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.container #conteudo-endereco-id {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.container #conteudo-pessoa-id {
+    grid-column: 1;
+    grid-row: 1/3;
+}
+
+h3 {
+    padding: unset;
+    margin: unset;
+}
+mat-form-field {
+    margin-bottom: 6px;
+}
+
+mat-radio-group {
+    display: flex;
+    flex-direction: column;
+
+    mat-label {
+        font-size: 15px;
+    }
+
+    mat-radio-button {
+        font-size: 14px;
+        margin: 2px 0;
+    }
+}
+
+.bloco-envio-email {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #f1f1f1;
+    border-radius: 8px;
+    padding: 24px;
+    border: #69a7af solid;
+}
+
+mat-icon {
+  color : #777777;
+}

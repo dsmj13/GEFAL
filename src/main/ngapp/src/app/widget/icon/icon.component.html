@@ -1,0 +1,5 @@
+<mat-icon *ngIf="tipo === 'fas'" fontSet="fa" [ngStyle]="{'height': size, 'width': size, 'font-size': size}" [fontIcon]="icone"></mat-icon>
+<mat-icon *ngIf="tipo === 'mat'" [ngStyle]="{'height': size, 'width': size, 'font-size': size}" class="material-icons-outlined">
+  {{icone}}
+</mat-icon>
+<mat-icon *ngIf="tipo === 'svg'" [ngStyle]="{'height': size, 'width': size, 'font-size': size}" [svgIcon]="icone">{{icone}}</mat-icon>

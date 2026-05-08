@@ -1,0 +1,101 @@
+<div class="container">
+    <div class="conteudo" id="conteudo-alocacao-id">
+        <mat-stepper class="example-stepper w-100" [formGroup]="alocacaoForm" [orientation]="(stepperOrientation | async)!">
+          <mat-step [stepControl]="alocacaoForm.get('feira')!">
+          <ng-template matStepLabel>Feira</ng-template>
+
+          <div class="step-content">
+            <p>Selecione a feira onde ocorrerá a alocação:</p>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Pesquisar Feira</mat-label>
+              <input type="text"
+                     placeholder="Digite o nome da feira"
+                     matInput
+                     formControlName="feira"
+                     [matAutocomplete]="autoFeira">
+              <mat-autocomplete #autoFeira="matAutocomplete" [displayWith]="displayFn">
+                <mat-option *ngFor="let feira of feirasFiltradas | async" [value]="feira">
+                  {{ feira.nome }}
+                </mat-option>
+              </mat-autocomplete>
+              <mat-error>A feira é obrigatória</mat-error>
+            </mat-form-field>
+
+            <div class="actions">
+              <button mat-raised-button color="primary" matStepperNext>Próximo</button>
+            </div>
+          </div>
+        </mat-step>
+
+        <mat-step [stepControl]="alocacaoForm.get('setor')!">
+          <ng-template matStepLabel>Setor</ng-template>
+
+          <div class="step-content">
+            <p>Agora, escolha o setor disponível nesta feira:</p>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Pesquisar Setor</mat-label>
+              <input type="text"
+                     placeholder="Digite o nome do setor"
+                     matInput
+                     formControlName="setor"
+                     [matAutocomplete]="autoSetor">
+              <mat-autocomplete #autoSetor="matAutocomplete" [displayWith]="displayFn">
+                <mat-option *ngFor="let setor of setoresFiltrados | async" [value]="setor">
+                  {{ setor.nome }}
+                </mat-option>
+              </mat-autocomplete>
+              <mat-hint>Apenas setores vinculados à feira selecionada</mat-hint>
+            </mat-form-field>
+
+            <div class="actions">
+              <button mat-button matStepperPrevious>Voltar</button>
+              <button mat-raised-button color="primary" matStepperNext>Próximo</button>
+            </div>
+          </div>
+        </mat-step>
+
+        <mat-step [stepControl]="alocacaoForm.get('lote')!">
+          <ng-template matStepLabel>Lote</ng-template>
+
+          <div class="step-content">
+            <p>Para finalizar, selecione o lote (espaço):</p>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Pesquisar Lote</mat-label>
+              <input type="text"
+                     placeholder="Ex: Lote A-01"
+                     matInput
+                     formControlName="lote"
+                     [matAutocomplete]="autoLote">
+              <mat-autocomplete #autoLote="matAutocomplete" [displayWith]="displayFn">
+                <mat-option *ngFor="let lote of lotesFiltrados | async" [value]="lote">
+                  {{ lote.numeroLote }}
+                </mat-option>
+              </mat-autocomplete>
+            </mat-form-field>
+
+            <div *ngIf="alocacaoForm.get('feira')?.value?.nome && alocacaoForm.get('setor')?.value?.nome && alocacaoForm.get('lote')?.value?.numeroLote" class="summary-box">
+              <strong>Resumo da Seleção:</strong>
+              <ul>
+                <li>Feira: {{ alocacaoForm.get('feira')?.value?.nome }}</li>
+                <li>Setor: {{ alocacaoForm.get('setor')?.value?.nome }}</li>
+                <li>Lote: {{ alocacaoForm.get('lote')?.value?.numeroLote }}</li>
+              </ul>
+            </div>
+
+            <div class="actions">
+              <button mat-button matStepperPrevious>Voltar</button>
+              <button mat-raised-button color="accent"
+                      [disabled]="alocacaoForm.invalid"
+                      (click)="finalizarAlocacao()">
+                Confirmar Alocação
+              </button>
+            </div>
+          </div>
+        </mat-step>
+
+        </mat-stepper>
+    </div>
+</div>

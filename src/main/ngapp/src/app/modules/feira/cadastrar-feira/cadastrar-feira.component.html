@@ -1,0 +1,49 @@
+<div class="container">
+    <div class="conteudo" id="conteudo-feira-id">
+        <h3>Cadastro de feira</h3>
+        <form [formGroup]="feiraForm">
+            <mat-form-field class="w-60" appearance="outline" hideRequiredMarker="true">
+                <mat-label>Nome da feira</mat-label>
+                <input matInput type="text" formControlName="nome" name="nome">
+            </mat-form-field>
+            <mat-form-field class="w-35" appearance="outline" hideRequiredMarker="true">
+                <mat-label>Data do evento</mat-label>
+                <input matInput [matDatepicker]="picker" formControlName="dataEvento" name="dataEvento" readonly>
+                <mat-hint>MM/DD/YYYY</mat-hint>
+                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+            <mat-form-field class="w-100" appearance="outline" hideRequiredMarker="true">
+                <mat-label>CEP</mat-label>
+                <input matInput type="text" formControlName="cep" name="cep" mask="00000-000"
+                    [dropSpecialCharacters]="true" (blur)="buscarEnderecoPorCep($event)">
+            </mat-form-field>
+            <mat-form-field class="w-60" appearance="outline" hideRequiredMarker="true">
+                <mat-label>cidade</mat-label>
+                <input matInput type="text" formControlName="cidade" name="cidade" readonly>
+            </mat-form-field>
+            <mat-form-field class="w-35" appearance="outline" hideRequiredMarker="true">
+                <mat-label>Estado</mat-label>
+                <input matInput type="text" formControlName="estado" name="estado" readonly>
+            </mat-form-field>
+            <mat-form-field class="w-60" appearance="outline" hideRequiredMarker="true">
+                <mat-label>Endereço</mat-label>
+                <input matInput type="text" formControlName="endereco" name="endereco">
+            </mat-form-field>
+            <mat-form-field class="w-35" appearance="outline" hideRequiredMarker="true">
+                <mat-label>Numero</mat-label>
+                <input matInput type="text" formControlName="numero" name="numero">
+            </mat-form-field>
+            <mat-form-field class="w-60" appearance="outline" hideRequiredMarker="true">
+                <mat-label>Complemento</mat-label>
+                <input matInput type="text" formControlName="complemento" name="complemento">
+            </mat-form-field>
+            <mat-checkbox formControlName="feiraPermanente">Feira permantente?</mat-checkbox>
+        </form>
+        <div class="action-buttons">
+            <button mat-stroked-button color="accent" (click)="cancelar()">Cancelar</button>
+            <button [disabled]="feiraForm.invalid" mat-flat-button color="primary" (click)="acaoButton()">Salvar
+                feira</button>
+        </div>
+    </div>
+</div>

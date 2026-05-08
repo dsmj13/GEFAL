@@ -1,0 +1,52 @@
+<div class="container-base" [class.is-mobile]="mobileQuery.matches">
+    <header>
+        <div class="content-header mat-elevation-z2">
+            <app-icon [ngStyle]="{'cursor':'pointer'}" (click)="snav.toggle()" icone="menu" tipo="mat"
+                size="24px"></app-icon>
+            <button mat-icon-button (click)="inicio()">
+
+                <app-icon icone="icon_gefal_logo" tipo="svg" size="48px"></app-icon>
+            </button>
+
+            <button mat-icon-button (click)="logout()">
+                <app-icon icone="logout"></app-icon>
+            </button>
+        </div>
+    </header>
+    <mat-sidenav-container class="sidenav-container mat-elevation-z2" [style.marginTop.px]="mobileQuery.matches ? 56 : 0">
+        <mat-sidenav #snav opened [mode]="mobileQuery.matches ? 'over' : 'side'" [fixedInViewport]="mobileQuery.matches"
+            fixedTopGap="56">
+            <mat-nav-list>
+                <cdk-tree [dataSource]="dataSource" [treeControl]="treeControl">
+                    <cdk-nested-tree-node (click)="selecionarItem(node)" *cdkTreeNodeDef="let node"
+                        class="tree-node-child">
+                        {{node.name}}
+                    </cdk-nested-tree-node>
+
+                    <cdk-nested-tree-node *cdkTreeNodeDef="let node; when: hasChild" class="tree-node">
+                        <span class="slider"></span>
+                        <button mat-icon-button [attr.aria-label]="'Toggle ' + node.name" cdkTreeNodeToggle>
+                            <app-icon tipo="mat" size="16px"
+                                [icone]="treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'">
+                            </app-icon>
+                        </button>
+                        <span [attr.aria-label]="'Toggle ' + node.name"
+                            [ngClass]="{'cursor-pointer': 'toogle'+ node.name === 'toogle'+ node.name}"
+                            cdkTreeNodeToggle>
+                            {{node.name}}
+                        </span>
+                        <div [@slideVertical]="treeControl.isExpanded(node) ? 'show' : null"
+                            [class.tree-invisible]="!treeControl.isExpanded(node)">
+                            <ng-container cdkTreeNodeOutlet></ng-container>
+                        </div>
+                    </cdk-nested-tree-node>
+                </cdk-tree>
+
+            </mat-nav-list>
+        </mat-sidenav>
+
+        <mat-sidenav-content>
+            <ng-content select="[conteudo]"></ng-content>
+        </mat-sidenav-content>
+    </mat-sidenav-container>
+</div>
